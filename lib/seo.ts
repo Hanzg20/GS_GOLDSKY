@@ -46,7 +46,7 @@ export function seo({
 }
 
 export const PHONE = { display: '(613) 452-0527', href: 'tel:+16134520527' };
-export const ADDRESS = '499 Terry Fox Dr, Kanata (Ottawa), ON K2T 1E2';
+export const ADDRESS = 'Kanata, Ottawa, Ontario';
 export const MAPS_URL = 'https://maps.google.com/?cid=11506088273064891347';
 
 /** The company, for Google's knowledge panel and local results. Facts only. */
@@ -63,16 +63,8 @@ export const ORGANIZATION = {
   telephone: '+1-613-452-0527',
   description:
     'Ottawa team building POS systems, QR code table ordering, online ordering and card payment for restaurants, retail stores, self serve car washes and vending machines in Canada.',
-  // Same name, address and phone as the Google Business Profile.
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '499 Terry Fox Dr',
-    addressLocality: 'Kanata',
-    addressRegion: 'ON',
-    postalCode: 'K2T 1E2',
-    addressCountry: 'CA',
-  },
-  geo: { '@type': 'GeoCoordinates', latitude: 45.3108647, longitude: -75.9200019 },
+  // Only the area is published (owner, 2026-12-06): Kanata, not the street.
+  address: { '@type': 'PostalAddress', addressLocality: 'Kanata', addressRegion: 'ON', addressCountry: 'CA' },
   hasMap: MAPS_URL,
   sameAs: [MAPS_URL],
   openingHoursSpecification: [

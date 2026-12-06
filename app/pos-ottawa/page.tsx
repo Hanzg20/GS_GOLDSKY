@@ -52,7 +52,7 @@ const LOCAL = [
   {
     icon: Phone,
     title: 'Someone answers',
-    text: `Our office is on Terry Fox Drive in Kanata. Call ${PHONE.display}, Monday to Friday, 9:00 to 18:00.`,
+    text: `Our office is in Kanata. Call ${PHONE.display}, Monday to Friday, 9:00 to 18:00.`,
   },
   {
     icon: Translate,
@@ -79,7 +79,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Where are you, and can I call someone?',
-    a: `Our office is at ${ADDRESS}. Call ${PHONE.display} or write to info@goldsky.ca, Monday to Friday, 9:00 to 18:00 Eastern. We reply within one business day.`,
+    a: `Our office is in Kanata, Ottawa. Call ${PHONE.display} or write to info@goldsky.ca, Monday to Friday, 9:00 to 18:00 Eastern. We reply within one business day.`,
   },
   {
     q: 'Can my guests order in French?',
