@@ -8,6 +8,7 @@ export const dynamic = 'force-static';
 const PAGES: { path: string; priority: number }[] = [
   { path: '/', priority: 1 },
   { path: '/ourea', priority: 0.9 },
+  { path: '/pos-ottawa', priority: 0.9 },
   { path: '/solutions', priority: 0.8 },
   { path: '/solutions/attended', priority: 0.8 },
   { path: '/solutions/unattended', priority: 0.8 },

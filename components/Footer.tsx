@@ -23,6 +23,7 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: 'Company',
     links: [
+      { label: 'POS in Ottawa', href: '/pos-ottawa' },
       { label: 'Contact us', href: '/contact' },
       { label: 'Privacy policy', href: '/privacy' },
     ],

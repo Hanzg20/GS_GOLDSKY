@@ -86,7 +86,6 @@ export const ORGANIZATION = {
   areaServed: [
     { '@type': 'City', name: 'Ottawa' },
     { '@type': 'City', name: 'Kanata' },
-    { '@type': 'City', name: 'Gatineau' },
     { '@type': 'Country', name: 'Canada' },
   ],
   knowsLanguage: ['en', 'zh'],
