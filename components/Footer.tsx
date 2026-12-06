@@ -1,4 +1,5 @@
 import { Logo } from './Logo';
+import { ADDRESS, PHONE } from '@/lib/seo';
 
 const columns: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -61,7 +62,13 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="caption-5 mx-auto max-w-content space-y-1 px-4 py-6 text-ink-mute">
           <p>© {new Date().getFullYear()} GoldSky Technologies Inc. All rights reserved.</p>
-          <p>Ontario Corporation #1001101532 · Ottawa, Ontario, Canada</p>
+          <p>
+            {ADDRESS} ·{' '}
+            <a href={PHONE.href} className="hover:text-brand-dark">
+              {PHONE.display}
+            </a>
+          </p>
+          <p>Ontario Corporation #1001101532</p>
         </div>
       </div>
     </footer>

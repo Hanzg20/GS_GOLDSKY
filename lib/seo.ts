@@ -45,6 +45,10 @@ export function seo({
   };
 }
 
+export const PHONE = { display: '(613) 452-0527', href: 'tel:+16134520527' };
+export const ADDRESS = '499 Terry Fox Dr, Kanata (Ottawa), ON K2T 1E2';
+export const MAPS_URL = 'https://maps.google.com/?cid=11506088273064891347';
+
 /** The company, for Google's knowledge panel and local results. Facts only. */
 export const ORGANIZATION = {
   '@context': 'https://schema.org',
@@ -56,11 +60,33 @@ export const ORGANIZATION = {
   logo: `${SITE}/goldsky-logo.png`,
   image: `${SITE}/images/art/share-og.jpg`,
   email: 'info@goldsky.ca',
+  telephone: '+1-613-452-0527',
   description:
     'Ottawa team building POS systems, QR code table ordering, online ordering and card payment for restaurants, retail stores, self serve car washes and vending machines in Canada.',
-  address: { '@type': 'PostalAddress', addressLocality: 'Ottawa', addressRegion: 'ON', addressCountry: 'CA' },
+  // Same name, address and phone as the Google Business Profile.
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '499 Terry Fox Dr',
+    addressLocality: 'Kanata',
+    addressRegion: 'ON',
+    postalCode: 'K2T 1E2',
+    addressCountry: 'CA',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 45.3108647, longitude: -75.9200019 },
+  hasMap: MAPS_URL,
+  sameAs: [MAPS_URL],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
   areaServed: [
     { '@type': 'City', name: 'Ottawa' },
+    { '@type': 'City', name: 'Kanata' },
+    { '@type': 'City', name: 'Gatineau' },
     { '@type': 'Country', name: 'Canada' },
   ],
   knowsLanguage: ['en', 'zh'],

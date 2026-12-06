@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { seo } from '@/lib/seo';
-import { Buildings, Clock, EnvelopeSimple, Translate } from '@phosphor-icons/react/dist/ssr';
+import { seo, PHONE, ADDRESS, MAPS_URL } from '@/lib/seo';
+import { Buildings, Clock, EnvelopeSimple, MapPin, Phone, Translate } from '@phosphor-icons/react/dist/ssr';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { QuickContact } from '@/components/QuickContact';
 
@@ -16,6 +16,8 @@ export const metadata: Metadata = seo({
 
 const DETAILS = [
   { icon: EnvelopeSimple, label: 'Email', value: 'info@goldsky.ca', href: 'mailto:info@goldsky.ca' },
+  { icon: Phone, label: 'Phone', value: PHONE.display, href: PHONE.href },
+  { icon: MapPin, label: 'Office', value: ADDRESS, href: MAPS_URL },
   { icon: Clock, label: 'Hours', value: 'Monday to Friday, 9:00 to 18:00 Eastern' },
   { icon: Translate, label: 'Languages', value: 'English and Mandarin' },
   { icon: Buildings, label: 'Company', value: 'GoldSky Technologies Inc., Ottawa, Ontario · Ontario Corporation #1001101532' },
