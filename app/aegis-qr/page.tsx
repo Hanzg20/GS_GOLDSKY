@@ -4,11 +4,14 @@ import { JsonLd } from '@/components/JsonLd';
 import {
   ArrowRight,
   Camera,
+  Cpu,
+  Cloud,
   CheckCircle,
   CloudCheck,
   Coins,
   DeviceMobile,
   HandCoins,
+  Lightning,
   Plus,
   Prohibit,
   ShieldCheck,
@@ -33,6 +36,11 @@ export const metadata: Metadata = seo({
 // doesn't take. Claims stay at what the design fixes: no start, no charge;
 // offline machines can't be paid; one payment at a time; pulse-start machines.
 // Not claimed: MDB vending, 4G, stored balance, prices, dates.
+// "How it works inside" follows §25.3–25.8: the GoldSky EdgeNexus controller
+// checks in over Wi-Fi, takes only commands we signed, sends coin pulses,
+// reports at once; a start not reported within 20 s is reversed; commands
+// expire; a power cut never starts a machine twice. Aegis QR needs our
+// controller (owner, 2026-12-07).
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="caption-3 uppercase tracking-widest text-brand-dark dark:text-brand">{children}</p>;
@@ -42,6 +50,42 @@ const STEPS = [
   { icon: Camera, title: 'Scan', text: 'The customer points their phone camera at the code on the machine. A page opens; there is nothing to install.' },
   { icon: DeviceMobile, title: 'Pay', text: 'They pick a package and pay with Apple Pay, Google Pay or a credit card.' },
   { icon: CheckCircle, title: 'Go', text: 'The machine starts and the phone counts down the time bought.' },
+];
+
+const INSIDE: { icon: typeof Cpu; who: string; title: string; text: string }[] = [
+  {
+    icon: DeviceMobile,
+    who: 'The customer’s phone',
+    title: 'Picks and pays',
+    text: 'Card details go into the payment processor’s secure form. They never pass through the machine or the controller.',
+  },
+  {
+    icon: Cloud,
+    who: 'Cael, the GoldSky cloud',
+    title: 'Confirms, then sends a start',
+    text: 'Only when the processor confirms the payment on our server does Cael queue a start for that machine, signed and valid for a few seconds.',
+  },
+  {
+    icon: Cpu,
+    who: 'GoldSky EdgeNexus controller',
+    title: 'Starts the machine',
+    text: 'It checks in with Cael every few seconds over Wi‑Fi, takes only commands we signed, and sends the machine the pulses a coin would.',
+  },
+  {
+    icon: Lightning,
+    who: 'Back to Cael',
+    title: 'Reports at once',
+    text: 'The controller says “started” the moment the pulses go out. No word within 20 seconds, and the payment is reversed.',
+  },
+];
+
+const CONTROLLER = [
+  'Wired to the machine’s coin input; the coin slot keeps working',
+  'Holds no card data and no passwords to our systems; every message is signed both ways',
+  'A start that arrives late, after the network was down, is thrown away, not run',
+  'After a power cut it remembers what it already started and never starts it twice',
+  'A small display shows that it is online and when a start is running',
+  'Set up and managed in Cael: pulse width and count for each package, status, last check in',
 ];
 
 const RULES = [
@@ -57,12 +101,16 @@ const MACHINES = ['Car wash vacuums', 'Air pumps', 'Laundry coin slots', 'Massag
 
 const COMPARE: { row: string; qr: string; terminal: string }[] = [
   { row: 'How customers pay', qr: 'Their own phone: Apple Pay, Google Pay or a credit card', terminal: 'Tap or insert a card at the terminal, or scan a member code' },
-  { row: 'On the machine', qr: 'A small controller inside and a QR code outside', terminal: 'A card terminal with a touchscreen' },
+  { row: 'On the machine', qr: 'The GoldSky EdgeNexus controller inside and a QR code outside', terminal: 'A card terminal with a touchscreen' },
   { row: 'Talks the customer through', qr: 'On the customer’s phone', terminal: 'On the screen, with voice prompts' },
   { row: 'Best for', qr: 'Vacuums, air pumps, laundry, rides: machines where a terminal doesn’t pay for itself', terminal: 'Car wash bays and busy machines' },
 ];
 
 const FAQ: { q: string; a: string }[] = [
+  {
+    q: 'What hardware do I need?',
+    a: 'One GoldSky EdgeNexus controller in each machine, wired to its coin input, and the QR code on the front. Aegis QR works with our controller only; we set it up, and you manage it in Cael.',
+  },
   {
     q: 'Do customers need an app?',
     a: 'No. The phone camera opens a web page from the code on the machine. They pay there with Apple Pay, Google Pay or a credit card.',
@@ -158,9 +206,9 @@ export default function AegisQrPage() {
               Phone payments for every coin machine, no card terminal needed
             </h1>
             <p className="body-2 mt-6 max-w-[680px] text-pretty text-ink-soft">
-              A small controller goes inside the machine and a QR code goes on the front. Customers scan it, pay with
-              Apple Pay, Google Pay or a credit card, and the machine starts. They install nothing, and you buy no
-              card terminal.
+              Our own EdgeNexus controller goes inside the machine and a QR code goes on the front. Customers scan it,
+              pay with Apple Pay, Google Pay or a credit card, and the machine starts. They install nothing, and you
+              buy no card terminal.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Button href="#talk">
@@ -210,8 +258,74 @@ export default function AegisQrPage() {
         </div>
       </section>
 
+      {/* Inside: phone, cloud, controller, machine */}
+      <section aria-labelledby="inside-title" className="px-4 py-16 md:py-24">
+        <div className="mx-auto max-w-content">
+          <ScrollReveal className="max-w-[680px]">
+            <Eyebrow>How it works inside</Eyebrow>
+            <h2 id="inside-title" className="heading-3 mt-3 text-balance">
+              The phone pays, the cloud confirms, our controller starts the machine
+            </h2>
+            <p className="body-3 mt-4 text-pretty text-ink-soft">
+              Aegis QR is three GoldSky pieces working together: the pay page, Cael in the cloud, and the EdgeNexus
+              controller in the machine. The money and the start are tied together, so one never happens without the
+              other.
+            </p>
+          </ScrollReveal>
+          <ol className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {INSIDE.map((s, i) => (
+              <li key={s.title} className="relative">
+                <ScrollReveal delay={i * 80} className="flex h-full flex-col rounded-2xl border border-line bg-panel p-6">
+                  <div className="flex items-center justify-between">
+                    <s.icon size={28} className="text-brand" />
+                    <span aria-hidden className="caption-4 text-ink-mute">
+                      {i + 1} / {INSIDE.length}
+                    </span>
+                  </div>
+                  <p className="caption-4 mt-6 uppercase tracking-widest text-ink-mute">{s.who}</p>
+                  <h3 className="title-1 mt-1">{s.title}</h3>
+                  <p className="body-6 mt-2 text-pretty text-ink-soft">{s.text}</p>
+                </ScrollReveal>
+                {i < INSIDE.length - 1 && (
+                  <ArrowRight
+                    aria-hidden
+                    size={18}
+                    weight="bold"
+                    className="absolute -right-3.5 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-paper text-brand lg:block"
+                  />
+                )}
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-12 grid grid-cols-1 gap-10 rounded-3xl bg-brand-light p-6 md:p-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+            <ScrollReveal>
+              <div className="flex items-center gap-3">
+                <Cpu size={28} className="text-brand-dark dark:text-brand" />
+                <p className="caption-3 uppercase tracking-widest text-brand-dark dark:text-brand">GoldSky hardware</p>
+              </div>
+              <h3 className="heading-5 mt-4 text-balance text-ink">Aegis QR runs on our EdgeNexus controller</h3>
+              <p className="body-5 mt-3 text-pretty text-ink-soft">
+                One controller goes in each machine. It is GoldSky’s own board and firmware, made for machines that work
+                alone, and Aegis QR works with it only.
+              </p>
+            </ScrollReveal>
+            <ScrollReveal delay={100}>
+              <ul className="body-5 space-y-3 text-ink-soft">
+                {CONTROLLER.map((c) => (
+                  <li key={c} className="flex gap-3">
+                    <CheckCircle aria-hidden size={20} weight="fill" className="mt-0.5 shrink-0 text-brand-dark dark:text-brand" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
       {/* Rules */}
-      <section aria-labelledby="rules-title" className="px-4 py-16 md:py-24">
+      <section aria-labelledby="rules-title" className="border-y border-line bg-paper-deep px-4 py-16 md:py-24">
         <div className="mx-auto max-w-content">
           <ScrollReveal className="max-w-[680px]">
             <Eyebrow>Built for machines that work alone</Eyebrow>
@@ -234,7 +348,7 @@ export default function AegisQrPage() {
       </section>
 
       {/* Machines and the choice between QR and a terminal */}
-      <section aria-labelledby="fit-title" className="border-y border-line bg-paper-deep px-4 py-16 md:py-24">
+      <section aria-labelledby="fit-title" className="px-4 py-16 md:py-24">
         <div className="mx-auto max-w-content">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
             <ScrollReveal>
@@ -292,7 +406,7 @@ export default function AegisQrPage() {
       </section>
 
       {/* FAQ */}
-      <section aria-labelledby="faq-title" className="px-4 py-16 md:py-24">
+      <section aria-labelledby="faq-title" className="border-t border-line bg-paper-deep px-4 py-16 md:py-24">
         <div className="mx-auto grid max-w-content grid-cols-1 gap-12 lg:grid-cols-[1fr_2fr]">
           <ScrollReveal>
             <Eyebrow>Questions</Eyebrow>
@@ -317,7 +431,7 @@ export default function AegisQrPage() {
       </section>
 
       {/* CTA */}
-      <section id="talk" aria-labelledby="talk-title" className="scroll-mt-24 px-4 pb-24">
+      <section id="talk" aria-labelledby="talk-title" className="scroll-mt-24 px-4 py-24">
         <ScrollReveal>
           <div className="mx-auto grid max-w-content grid-cols-1 gap-12 rounded-2xl bg-night px-6 py-12 dark:ring-1 dark:ring-inset dark:ring-white/10 md:px-12 md:py-16 lg:grid-cols-[2fr_3fr] lg:gap-16">
             <div>
