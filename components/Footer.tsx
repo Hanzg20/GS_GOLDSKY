@@ -8,6 +8,7 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
       { label: 'Ourea · store system', href: '/ourea' },
       { label: 'Iris · handheld POS', href: '/ourea' },
       { label: 'Aegis · self serve', href: '/solutions/unattended' },
+      { label: 'Aegis QR · phone pay', href: '/aegis-qr' },
       { label: 'Cael · cloud platform', href: '/products/software' },
     ],
   },

@@ -12,6 +12,7 @@ const PAGES: { path: string; priority: number }[] = [
   { path: '/solutions', priority: 0.8 },
   { path: '/solutions/attended', priority: 0.8 },
   { path: '/solutions/unattended', priority: 0.8 },
+  { path: '/aegis-qr', priority: 0.8 },
   { path: '/products', priority: 0.8 },
   { path: '/products/software', priority: 0.7 },
   { path: '/case-studies', priority: 0.7 },

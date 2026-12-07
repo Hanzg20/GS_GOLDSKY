@@ -116,7 +116,7 @@ export function LineEmblem({ line, className }: { line: LineId; className?: stri
   );
 }
 
-export type AegisApp = 'wash' | 'timer' | 'vend' | 'flex' | 'laundry' | 'ev';
+export type AegisApp = 'wash' | 'timer' | 'vend' | 'flex' | 'laundry' | 'ev' | 'qr';
 
 const BADGE: Record<AegisApp, { label: string; glyph: React.ReactNode }> = {
   wash: {
@@ -159,6 +159,20 @@ const BADGE: Record<AegisApp, { label: string; glyph: React.ReactNode }> = {
       <g stroke="#FAF8F4" strokeWidth={1.6} fill="none">
         <circle cx={36} cy={36} r={5} />
         <circle cx={36} cy={36} r={2} />
+      </g>
+    ),
+  },
+  qr: {
+    label: 'QR code',
+    glyph: (
+      <g fill="#FAF8F4">
+        <path d="M30.6 30.6 h4.4 v4.4 h-4.4 Z M31.7 31.7 v2.2 h2.2 v-2.2 Z" fillRule="evenodd" />
+        <path d="M37 30.6 h4.4 v4.4 h-4.4 Z M38.1 31.7 v2.2 h2.2 v-2.2 Z" fillRule="evenodd" />
+        <path d="M30.6 37 h4.4 v4.4 h-4.4 Z M31.7 38.1 v2.2 h2.2 v-2.2 Z" fillRule="evenodd" />
+        <rect x={37} y={37} width={1.8} height={1.8} />
+        <rect x={39.6} y={37} width={1.8} height={1.8} />
+        <rect x={37} y={39.6} width={1.8} height={1.8} />
+        <rect x={39.6} y={39.6} width={1.8} height={1.8} />
       </g>
     ),
   },

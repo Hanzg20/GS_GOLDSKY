@@ -25,9 +25,10 @@ export const metadata: Metadata = seo({
 // Aegis app"). Status words match the Products page. The self-serve app can
 // reverse a charge but not refund one, so never write "refunds any time".
 
-const APPS: { app: AegisApp; name: string; text: string; status: 'live' | 'pilot' | 'next' }[] = [
+const APPS: { app: AegisApp; name: string; text: string; status: 'live' | 'new' | 'pilot' | 'next'; href?: string }[] = [
   { app: 'wash', name: 'Aegis Wash', text: 'Pick a package, pay by card or code, the water runs for the time bought. Member codes, coupons, promotions.', status: 'live' },
   { app: 'timer', name: 'Aegis Timer', text: 'Pay by time. First up, the vacuum beside the wash.', status: 'live' },
+  { app: 'qr', name: 'Aegis QR', text: 'No terminal: customers scan a code on any coin machine and pay from their phone.', status: 'new', href: '/aegis-qr' },
   { app: 'vend', name: 'Aegis Vend', text: 'Card payment on a vending machine over MDB. Item first or card first, English and French.', status: 'pilot' },
   { app: 'flex', name: 'Aegis Flex', text: 'Our terminal takes the payment; your own machine hands the product over.', status: 'pilot' },
   { app: 'laundry', name: 'Aegis Laundry', text: 'Self serve laundry, one terminal for a row of machines.', status: 'next' },
@@ -36,6 +37,7 @@ const APPS: { app: AegisApp; name: string; text: string; status: 'live' | 'pilot
 
 const STATUS = {
   live: { label: 'Live', cls: 'bg-brand/10 text-brand-dark' },
+  new: { label: 'New', cls: 'bg-brand/10 text-brand-dark' },
   pilot: { label: 'In pilot', cls: 'bg-paper-deep text-ink-soft' },
   next: { label: 'Coming soon', cls: 'text-ink-mute' },
 } as const;
@@ -90,7 +92,15 @@ export default function UnattendedPage() {
               <li key={a.app}>
                 <ScrollReveal className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-2 py-6 md:grid-cols-[auto_200px_1fr_auto]">
                   <AegisAppIcon app={a.app} />
-                  <p className="title-2">{a.name}</p>
+                  <p className="title-2">
+                    {a.href ? (
+                      <a href={a.href} className="underline-offset-4 hover:text-brand-dark hover:underline">
+                        {a.name}
+                      </a>
+                    ) : (
+                      a.name
+                    )}
+                  </p>
                   <p className="body-6 col-span-2 text-ink-soft md:col-span-1">{a.text}</p>
                   <span className={`caption-5 col-span-2 w-fit rounded-full px-2.5 py-1 md:col-span-1 ${STATUS[a.status].cls}`}>
                     {STATUS[a.status].label}

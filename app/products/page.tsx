@@ -101,9 +101,10 @@ const SECTIONS: Section[] = [
   },
 ];
 
-const AEGIS_ROWS: { app: AegisApp; name: string; text: string; status: 'live' | 'pilot' | 'next' }[] = [
+const AEGIS_ROWS: { app: AegisApp; name: string; text: string; status: 'live' | 'new' | 'pilot' | 'next'; href?: string }[] = [
   { app: 'wash', name: 'Aegis Wash', text: 'Self serve car wash: pick a package, pay by card or code, the water runs for the time bought.', status: 'live' },
   { app: 'timer', name: 'Aegis Timer', text: 'Pay by time. First up, the vacuum beside the wash.', status: 'live' },
+  { app: 'qr', name: 'Aegis QR', text: 'No terminal: a code on any coin machine, paid from the customer’s phone.', status: 'new', href: '/aegis-qr' },
   { app: 'vend', name: 'Aegis Vend', text: 'Card payment on the front of a vending machine, over MDB.', status: 'pilot' },
   { app: 'flex', name: 'Aegis Flex', text: 'Our terminal takes the payment; a partner’s own machine hands the product over.', status: 'pilot' },
   { app: 'laundry', name: 'Aegis Laundry', text: 'Self serve laundry, one terminal for a row of machines.', status: 'next' },
@@ -112,6 +113,7 @@ const AEGIS_ROWS: { app: AegisApp; name: string; text: string; status: 'live' | 
 
 const STATUS = {
   live: { label: 'Live', cls: 'text-brand-dark dark:text-brand font-semibold' },
+  new: { label: 'New', cls: 'text-brand-dark dark:text-brand font-semibold' },
   pilot: { label: 'In pilot', cls: 'text-ink-soft' },
   next: { label: 'Coming soon', cls: 'text-ink-mute' },
 } as const;
@@ -348,7 +350,15 @@ export default function ProductsPage() {
               {AEGIS_ROWS.map((r) => (
                 <li key={r.app} className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 py-4 md:grid-cols-[auto_200px_1fr_auto]">
                   <AegisAppIcon app={r.app} className="h-10 w-10 shrink-0 md:row-auto" />
-                  <span className="title-2">{r.name}</span>
+                  <span className="title-2">
+                    {r.href ? (
+                      <a href={r.href} className="underline-offset-4 hover:text-brand-dark hover:underline">
+                        {r.name}
+                      </a>
+                    ) : (
+                      r.name
+                    )}
+                  </span>
                   <span className="body-6 col-start-2 text-ink-soft md:col-start-auto">{r.text}</span>
                   <span className={cn('caption-4 col-start-2 uppercase tracking-wider md:col-start-auto', STATUS[r.status].cls)}>
                     {STATUS[r.status].label}
