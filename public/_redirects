@@ -5,6 +5,7 @@
 /solutions/next-gen /products 301
 /solutions/next-gen/ /products 301
 
-# Google review for GoldSky (printed on the QR card, so keep this path)
-/review https://search.google.com/local/writereview?placeid=ChIJESkWcnwB0kwR0xNSjlLWrZ8 302
-/review/ https://search.google.com/local/writereview?placeid=ChIJESkWcnwB0kwR0xNSjlLWrZ8 302
+# Google review for GoldSky: the link from the Business Profile's "Ask for reviews".
+# Printed on the QR card as goldsky.ca/review, so keep this path.
+/review https://g.page/r/CdMTUo5S1q2fEBM/review 302
+/review/ https://g.page/r/CdMTUo5S1q2fEBM/review 302
