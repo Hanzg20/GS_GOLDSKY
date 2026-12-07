@@ -141,54 +141,6 @@ const FAQ: { q: string; a: string }[] = [
   },
 ];
 
-/** A drawing of the pay page: machine name, packages, a wallet button. */
-function PhoneDrawing() {
-  return (
-    <div
-      role="img"
-      aria-label="Drawing of the Aegis QR pay page on a phone: Vacuum 2, three packages, and a pay button"
-      className="w-[46%] max-w-[240px] rounded-[2rem] border-[6px] border-[#1F1A14] bg-white p-3 shadow-xl"
-    >
-      <div aria-hidden className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#1F1A14]/15" />
-      <div aria-hidden className="space-y-2.5 text-[#1F1A14]">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-[#8A7F70]">Aegis QR</p>
-        <p className="text-lg font-bold leading-tight">Vacuum 2</p>
-        <p className="flex items-center gap-1.5 text-[11px] text-[#2F7D4F]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#2F7D4F]" /> Ready
-        </p>
-        {[
-          ['$2', '4 min'],
-          ['$3', '7 min'],
-          ['$5', '12 min'],
-        ].map(([p, t], i) => (
-          <div
-            key={p}
-            className={`flex items-baseline justify-between rounded-xl border px-3 py-2.5 ${i === 1 ? 'border-brand bg-brand/10' : 'border-[#E8E1D6]'}`}
-          >
-            <span className="text-xl font-bold">{p}</span>
-            <span className="text-sm font-semibold text-[#6B6255]">{t}</span>
-          </div>
-        ))}
-        <div className="rounded-xl bg-[#1F1A14] py-2.5 text-center text-sm font-semibold text-white">Pay $3</div>
-        <p className="text-center text-[9px] leading-snug text-[#8A7F70]">Machine didn’t start? Your money comes back automatically.</p>
-      </div>
-    </div>
-  );
-}
-
-/** The plate on the machine. Its code opens this page. */
-function PlateDrawing() {
-  return (
-    <div className="w-[40%] max-w-[200px] rounded-2xl border border-line bg-white p-4 text-center text-[#1F1A14] shadow-md">
-      <p className="text-[11px] font-bold uppercase tracking-widest">Scan to pay</p>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/aegis-qr-plate.svg" alt="QR code (opens this page)" className="mx-auto mt-3 w-full" />
-      <p className="mt-3 text-[10px] font-semibold text-[#6B6255]">Apple Pay · Google Pay · Credit card</p>
-      <p className="mt-1 font-mono text-[10px] text-[#8A7F70]">Vacuum 2</p>
-    </div>
-  );
-}
-
 export default function AegisQrPage() {
   return (
     <>
@@ -221,11 +173,19 @@ export default function AegisQrPage() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={120}>
-            <div className="flex items-center justify-center gap-6 rounded-3xl bg-brand-light px-6 py-10 md:py-14">
-              <PlateDrawing />
-              <PhoneDrawing />
-            </div>
+          <ScrollReveal delay={120} className="min-w-0">
+            <figure>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/aegis-qr-laundry.webp"
+                alt="An Aegis QR plate on a laundromat washer, and a phone showing the pay page for Washer 3: cold, warm or hot wash, and a Pay $4.00 button"
+                width={1600}
+                height={1111}
+                fetchPriority="high"
+                className="h-auto w-full rounded-3xl"
+              />
+              <figcaption className="caption-4 mt-3 text-ink-mute">Illustration: Aegis QR on a coin laundry washer.</figcaption>
+            </figure>
           </ScrollReveal>
         </div>
       </section>
