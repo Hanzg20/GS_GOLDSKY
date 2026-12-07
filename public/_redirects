@@ -4,3 +4,7 @@
 /products/hardware/ /products 301
 /solutions/next-gen /products 301
 /solutions/next-gen/ /products 301
+
+# Google review for GoldSky (printed on the QR card, so keep this path)
+/review https://search.google.com/local/writereview?placeid=ChIJESkWcnwB0kwR0xNSjlLWrZ8 302
+/review/ https://search.google.com/local/writereview?placeid=ChIJESkWcnwB0kwR0xNSjlLWrZ8 302
