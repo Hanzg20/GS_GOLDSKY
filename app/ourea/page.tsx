@@ -25,7 +25,7 @@ export const metadata: Metadata = seo({
   title: 'Ourea · Restaurant and retail POS with QR and online ordering',
   description:
     'Ourea is a POS system for restaurants and shops in Ottawa and across Canada: a SUNMI or Android counter, WizarPOS handhelds, QR code table ordering, your own online ordering page and Cael in the cloud.',
-  image: { url: '/images/ourea/og-ourea.jpg', width: 1200, height: 630, alt: 'Ourea POS at the counter and QR ordering on a guest’s phone' },
+  image: { url: '/images/ourea/og-ourea.jpg', width: 1200, height: 630, alt: 'The devices Ourea runs on, on a restaurant counter, each showing its real screen' },
 });
 
 // Ourea is the umbrella brand for the store system (owner, 2026-11-23): the
@@ -235,13 +235,23 @@ const FAQ: { q: string; a: string }[] = [
 
 // ---------------------------------------------------------------------------
 
+/** The models in the hero picture, left to right, and where their labels sit (percent of the picture). */
+const HERO_DEVICES: { model: string; role: string; x: number; y: number; align?: 'left' | 'right' }[] = [
+  { model: 'Any browser', role: 'Cael, the cloud', x: 3, y: 63, align: 'left' },
+  { model: 'SUNMI D3 Pro', role: 'Ourea POS at the counter', x: 26, y: 78, align: 'left' },
+  { model: 'WizarPOS Q3 Pro', role: 'Iris in hand', x: 56, y: 80 },
+  { model: 'WizarPOS Q2', role: 'Iris, with printer', x: 67.5, y: 87 },
+  { model: 'WizarPOS Q3mini', role: 'Ourea Eye, for the guest', x: 79, y: 80 },
+  { model: 'Guest’s phone', role: 'Ourea Scan', x: 97, y: 88, align: 'right' },
+];
+
 export default function OureaPage() {
   return (
     <>
       <JsonLd data={faqJsonLd(FAQ)} />
       {/* Hero: copy on the left, the real counter and the guest's phone on a warm stage */}
       <section aria-labelledby="ourea-title" className="overflow-hidden px-4 pb-16 pt-28 md:pb-24 md:pt-32">
-        <div className="mx-auto grid max-w-content grid-cols-1 items-center gap-12 lg:grid-cols-[6fr_5fr] lg:gap-12">
+        <div className="mx-auto max-w-content">
           <ScrollReveal>
             <Eyebrow>Ourea · the store system</Eyebrow>
             <h1 id="ourea-title" className="heading-1 mt-5 max-w-[680px] text-balance">
@@ -277,24 +287,48 @@ export default function OureaPage() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={120}>
-            <div className="relative rounded-3xl bg-brand-light px-6 pb-8 pt-10 md:px-10 md:pb-10 md:pt-14">
-              <CounterPOSDual
-                eager
-                s={shot(
-                  'counter',
-                  'Ourea POS on a dual screen desktop POS: the cart and dishes by category for the cashier',
-                )}
-                guest={{ src: '/images/ourea/eye-tip-wide.webp', alt: 'The guest display: the total and the tip choice', w: 640, h: 400 }}
-                className="w-full"
-              />
-              <Screen
-                eager
-                phone
-                s={phone('scan-menu', 'Ourea Scan on a guest’s phone: the demo restaurant’s menu with dish photos and Talk to Beaver')}
-                className="absolute bottom-6 left-6 w-[20%] md:left-8"
-              />
-            </div>
+          <ScrollReveal delay={120} className="mt-12 md:mt-16">
+            <figure>
+              <div className="relative">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/ourea/hero-lineup-v1.webp"
+                  alt="The devices Ourea runs on, on a restaurant counter, each with its real screen: Cael sales on a laptop, Ourea POS on a SUNMI D3 Pro, Iris tables on a WizarPOS Q3 Pro, the Iris keypad on a WizarPOS Q2, the tip screen on a WizarPOS Q3mini, and Ourea Scan on a guest’s phone"
+                  width={1448}
+                  height={985}
+                  fetchPriority="high"
+                  className="h-auto w-full rounded-3xl"
+                />
+                {HERO_DEVICES.map((d, i) => (
+                  <span
+                    key={d.model}
+                    aria-hidden
+                    className={`absolute ${d.align === 'left' ? '' : d.align === 'right' ? '-translate-x-full' : '-translate-x-1/2'}`}
+                    style={{ left: `${d.x}%`, top: `${d.y}%` }}
+                  >
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1F1A14] text-[11px] font-bold text-white shadow md:hidden">
+                      {i + 1}
+                    </span>
+                    <span className="hidden whitespace-nowrap rounded-lg bg-white/90 px-2.5 py-1.5 text-left text-[#1F1A14] shadow-md backdrop-blur md:block">
+                      <span className="block text-xs font-bold leading-tight lg:text-sm">{d.model}</span>
+                      <span className="block text-[10px] leading-tight text-[#6B6255] lg:text-[11px]">{d.role}</span>
+                    </span>
+                  </span>
+                ))}
+              </div>
+              <figcaption className="mt-4 md:sr-only">
+                <ol className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
+                  {HERO_DEVICES.map((d, i) => (
+                    <li key={d.model} className="body-6 flex gap-2 text-ink-soft">
+                      <span className="font-bold text-ink">{i + 1}</span>
+                      <span>
+                        <span className="font-semibold text-ink">{d.model}</span> · {d.role}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </figcaption>
+            </figure>
           </ScrollReveal>
         </div>
       </section>
@@ -437,7 +471,18 @@ export default function OureaPage() {
               pick and set them up.
             </p>
           </ScrollReveal>
-          <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <ScrollReveal className="mt-12">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/ourea/iris-at-table-v1.webp"
+              alt="A server at a restaurant table holding a handheld with Iris open on the tables view"
+              width={1536}
+              height={1024}
+              loading="lazy"
+              className="h-auto w-full rounded-3xl"
+            />
+          </ScrollReveal>
+          <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {DEVICES.map((d, i) => (
               <li key={d.id}>
                 <ScrollReveal delay={i * 80} className="flex h-full flex-col rounded-2xl border border-line bg-panel p-2">
