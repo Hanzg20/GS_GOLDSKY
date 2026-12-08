@@ -184,7 +184,6 @@ export default function AegisQrPage() {
                 fetchPriority="high"
                 className="h-auto w-full rounded-3xl"
               />
-              <figcaption className="caption-4 mt-3 text-ink-mute">AI-generated illustration: Aegis QR on the washers of a coin laundry.</figcaption>
             </figure>
           </ScrollReveal>
         </div>
