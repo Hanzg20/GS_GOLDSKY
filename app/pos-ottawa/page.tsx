@@ -14,8 +14,6 @@ import {
 } from '@phosphor-icons/react/dist/ssr';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { QuickContact } from '@/components/QuickContact';
-import { Screen } from '@/components/OureaTour';
-import { CounterPOSDual } from '@/components/Devices';
 import { Button } from '@/components/ui/Button';
 
 export const metadata: Metadata = seo({
@@ -36,7 +34,6 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="caption-3 uppercase tracking-widest text-brand-dark dark:text-brand">{children}</p>;
 }
 
-const shot = (name: string, alt: string, h = 795) => ({ src: `/images/ourea/${name}.webp`, alt, w: 1600, h });
 
 const LOCAL = [
   {
@@ -141,21 +138,16 @@ export default function PosOttawaPage() {
             </p>
           </ScrollReveal>
 
-          <ScrollReveal delay={120}>
-            <div className="relative rounded-3xl bg-brand-light px-6 pb-8 pt-10 md:px-10 md:pb-10 md:pt-14">
-              <CounterPOSDual
-                eager
-                s={shot('counter', 'Ourea POS on a dual screen desktop POS: the cart and dishes by category')}
-                guest={{ src: '/images/ourea/eye-tip-wide.webp', alt: 'The guest display: the total and the tip choice', w: 640, h: 400 }}
-                className="w-full"
-              />
-              <Screen
-                eager
-                phone
-                s={{ src: '/images/ourea/scan-menu.webp', alt: 'QR ordering on a guest’s phone: the demo restaurant’s menu', w: 585, h: 1266 }}
-                className="absolute bottom-6 left-6 w-[20%] md:left-8"
-              />
-            </div>
+          <ScrollReveal delay={120} className="min-w-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/pos-ottawa-counter-v1.webp"
+              alt="Ourea POS at a café counter: a dual screen POS with the cart and dishes by category, the guest display asking for a tip, a receipt printer, and a guest ordering from the menu on their phone after scanning the table QR code"
+              width={1536}
+              height={1024}
+              fetchPriority="high"
+              className="h-auto w-full rounded-3xl"
+            />
           </ScrollReveal>
         </div>
       </section>
