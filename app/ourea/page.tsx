@@ -235,14 +235,15 @@ const FAQ: { q: string; a: string }[] = [
 
 // ---------------------------------------------------------------------------
 
-/** The models in the hero picture, left to right, and where their labels sit (percent of the picture). */
+/** The products in the hero picture, left to right, and where their labels sit (percent of the picture).
+ * Our names only, never the hardware maker or model (owner, 2026-12-07). */
 const HERO_DEVICES: { model: string; role: string; x: number; y: number; align?: 'left' | 'right' }[] = [
-  { model: 'Any browser', role: 'Cael, the cloud', x: 3, y: 63, align: 'left' },
-  { model: 'SUNMI D3 Pro', role: 'Ourea POS at the counter', x: 26, y: 78, align: 'left' },
-  { model: 'WizarPOS Q3 Pro', role: 'Iris in hand', x: 56, y: 80 },
-  { model: 'WizarPOS Q2', role: 'Iris, with printer', x: 67.5, y: 87 },
-  { model: 'WizarPOS Q3mini', role: 'Ourea Eye, for the guest', x: 79, y: 80 },
-  { model: 'Guest’s phone', role: 'Ourea Scan', x: 97, y: 88, align: 'right' },
+  { model: 'Cael', role: 'Cloud platform', x: 3, y: 63, align: 'left' },
+  { model: 'Ourea POS', role: 'At the counter', x: 26, y: 78, align: 'left' },
+  { model: 'Iris', role: 'Handheld POS', x: 56, y: 80 },
+  { model: 'Iris', role: 'Handheld with printer', x: 67.5, y: 87 },
+  { model: 'Ourea Eye', role: 'Facing the guest', x: 79, y: 80 },
+  { model: 'Ourea Scan', role: 'QR ordering', x: 97, y: 88, align: 'right' },
 ];
 
 export default function OureaPage() {
@@ -293,7 +294,7 @@ export default function OureaPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/ourea/hero-lineup-v1.webp"
-                  alt="The devices Ourea runs on, on a restaurant counter, each with its real screen: Cael sales on a laptop, Ourea POS on a SUNMI D3 Pro, Iris tables on a WizarPOS Q3 Pro, the Iris keypad on a WizarPOS Q2, the tip screen on a WizarPOS Q3mini, and Ourea Scan on a guest’s phone"
+                  alt="The Ourea family on a restaurant counter, each with its real screen: Cael sales reports on a laptop, Ourea POS at the counter, Iris on two handhelds, Ourea Eye showing the guest the tip choice, and Ourea Scan on a guest’s phone"
                   width={1448}
                   height={985}
                   fetchPriority="high"
@@ -301,7 +302,7 @@ export default function OureaPage() {
                 />
                 {HERO_DEVICES.map((d, i) => (
                   <span
-                    key={d.model}
+                    key={d.model + d.role}
                     aria-hidden
                     className={`absolute ${d.align === 'left' ? '' : d.align === 'right' ? '-translate-x-full' : '-translate-x-1/2'}`}
                     style={{ left: `${d.x}%`, top: `${d.y}%` }}
@@ -319,7 +320,7 @@ export default function OureaPage() {
               <figcaption className="mt-4 md:sr-only">
                 <ol className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
                   {HERO_DEVICES.map((d, i) => (
-                    <li key={d.model} className="body-6 flex gap-2 text-ink-soft">
+                    <li key={d.model + d.role} className="body-6 flex gap-2 text-ink-soft">
                       <span className="font-bold text-ink">{i + 1}</span>
                       <span>
                         <span className="font-semibold text-ink">{d.model}</span> · {d.role}
