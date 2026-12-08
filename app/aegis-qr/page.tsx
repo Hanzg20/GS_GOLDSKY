@@ -179,8 +179,8 @@ export default function AegisQrPage() {
               <img
                 src="/images/aegis-qr-laundry.webp"
                 alt="A laundromat with an Aegis QR plate on each of three washers, and a phone showing the pay page for Washer 3: cold, warm or hot wash, and a Pay $4.00 button"
-                width={1280}
-                height={816}
+                width={1577}
+                height={997}
                 fetchPriority="high"
                 className="h-auto w-full rounded-3xl"
               />
