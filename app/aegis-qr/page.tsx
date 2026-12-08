@@ -178,13 +178,13 @@ export default function AegisQrPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/aegis-qr-laundry.webp"
-                alt="An Aegis QR plate on a laundromat washer, and a phone showing the pay page for Washer 3: cold, warm or hot wash, and a Pay $4.00 button"
-                width={1600}
-                height={1111}
+                alt="A laundromat with an Aegis QR plate on each of three washers, and a phone showing the pay page for Washer 3: cold, warm or hot wash, and a Pay $4.00 button"
+                width={1280}
+                height={816}
                 fetchPriority="high"
                 className="h-auto w-full rounded-3xl"
               />
-              <figcaption className="caption-4 mt-3 text-ink-mute">Illustration: Aegis QR on a coin laundry washer.</figcaption>
+              <figcaption className="caption-4 mt-3 text-ink-mute">AI-generated illustration: Aegis QR on the washers of a coin laundry.</figcaption>
             </figure>
           </ScrollReveal>
         </div>
