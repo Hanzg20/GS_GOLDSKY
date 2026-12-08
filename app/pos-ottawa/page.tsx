@@ -141,8 +141,8 @@ export default function PosOttawaPage() {
           <ScrollReveal delay={120} className="min-w-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/pos-ottawa-counter-v1.webp"
-              alt="Ourea POS at a café counter: a dual screen POS with the cart and dishes by category, the guest display asking for a tip, a receipt printer, and a guest ordering from the menu on their phone after scanning the table QR code"
+              src="/images/pos-ottawa-counter-v2.webp"
+              alt="Ourea POS at a café counter: the POS screen with the cart and dishes by category, a card terminal showing a successful $25.87 payment, and a guest ordering from the menu on their phone after scanning the QR code on the counter"
               width={1536}
               height={1024}
               fetchPriority="high"
