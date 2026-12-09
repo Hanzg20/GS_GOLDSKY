@@ -214,6 +214,26 @@ export default function AegisQrPage() {
               </li>
             ))}
           </ol>
+
+          {/* One-minute explainer: where it fits and how a payment becomes a start. Captions are in the
+              picture; no sound. Loads only when played. New file name on every change (4 h cache). */}
+          <ScrollReveal className="mt-12">
+            <figure>
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster="/images/aegis-qr-video-poster-v1.webp"
+                width={1280}
+                height={720}
+                className="h-auto w-full rounded-3xl border border-line bg-panel"
+                aria-label="Aegis QR in one minute: a customer scans the code on a washer, pays on their phone and the washer starts; how the payment becomes a signed start for the EdgeNexus controller; the automatic reversal when a machine does not start; and car wash bays, massage chairs and kiddie rides"
+              >
+                <source src="/videos/aegis-qr-explainer-v1.mp4" type="video/mp4" />
+              </video>
+              <figcaption className="body-6 mt-3 text-ink-mute">Aegis QR in one minute, with captions and no sound.</figcaption>
+            </figure>
+          </ScrollReveal>
         </div>
       </section>
 
