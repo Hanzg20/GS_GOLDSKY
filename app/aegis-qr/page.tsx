@@ -229,7 +229,7 @@ export default function AegisQrPage() {
                 className="h-auto w-full rounded-3xl border border-line bg-panel"
                 aria-label="Aegis QR in one minute: a customer scans the code on a washer, pays on their phone and the washer starts; how the payment becomes a signed start for the EdgeNexus controller; the automatic reversal when a machine does not start; and car wash bays, massage chairs and kiddie rides"
               >
-                <source src="/videos/aegis-qr-explainer-v1.mp4" type="video/mp4" />
+                <source src="/videos/aegis-qr-explainer-v2.mp4" type="video/mp4" />
               </video>
               <figcaption className="body-6 mt-3 text-ink-mute">Aegis QR in one minute, with captions and no sound.</figcaption>
             </figure>
