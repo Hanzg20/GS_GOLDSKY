@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { AndroidLogo, DownloadSimple, EnvelopeSimple, WindowsLogo } from '@phosphor-icons/react/dist/ssr';
 import { ScrollReveal } from '@/components/ScrollReveal';
@@ -14,11 +13,12 @@ type Lang = 'en' | 'zh';
 const TEXT = {
   en: {
     title: 'Try Ourea on your own computer or tablet',
-    lead: 'Install it and a sample restaurant is open: take orders, split a bill, try a payment. Email us for the PIN; nothing is charged.',
+    lead: 'Install it and a sample restaurant is open: take orders, split a bill, take a web order, run the kitchen screen. Email us for the PIN; nothing is charged.',
     win: {
       text: 'For the computer at your counter, or the one at home.',
       meta: `Windows 10 or 11, 64-bit · Version ${WIN.version} · ${WIN.size}`,
       button: 'Download for Windows',
+      alt: 'Ourea on Windows: the sign in page of the sample restaurant, with dishes, the time and a steel key pad',
       pin: 'Email us for the PIN',
       subject: 'Ourea trial PIN',
       body: 'Restaurant name:\nCity:\nPhone:\nNumber of tables:\n',
@@ -28,7 +28,7 @@ const TEXT = {
       text: 'For an Android tablet held sideways.',
       meta: `Android 7.1 or later · Version ${APK.version} · ${APK.size}`,
       button: 'Download for Android',
-      note: 'SUNMI or WizarPOS terminal? Talk to us, we set it up.',
+      alt: 'Ourea on an Android tablet: the order of table 2 and the menu in pictures',
     },
     shotsTitle: 'Five minutes in the sample restaurant',
     shots: [
@@ -44,12 +44,15 @@ const TEXT = {
       ['orders', 'Find a sale, give a refund', 'Every paid order of the day, and the same day last week. Refund all of it or only some dishes.'],
       ['floor', 'Lay out your own room', 'Sign in as the manager, then drag the tables, change their shape, turn them and add the bar.'],
       ['today', 'How the day is going', 'Sales by the hour, how people paid, tips, and the dishes that sell best.'],
+      ['journal', 'Write it down', 'Notes for the next shift, to-dos, opening and closing checklists, and what you spent.'],
+      ['beaver', 'Ask Beaver', 'Our assistant tells you how the day is going. In the trial it knows today’s sales; with your own store, much more.'],
+      ['dark', 'A dark look', 'Easier on the eyes in a dim room. On Windows choose Settings, then Look; on Android, Settings, then UI theme.'],
     ],
-    storeTitle: 'With your own store connected',
-    storeText: 'These need your store’s account, so they are not in the trial. We show them to you when you talk to us.',
+    storeTitle: 'Orders from everywhere, and the kitchen',
+    storeText: 'Tap Sample order in the trial and one comes in, from a table’s QR code or from your online store.',
     store: [
-      ['desk', 'Every order in one place', 'QR orders from the tables, your online orders, Uber Eats and phone orders arrive as notes, each with the time left.'],
-      ['kitchen', 'A screen for the kitchen', 'Tickets on a board instead of paper. Cooks cross off a line, late orders are stamped, and the counter hears when food is ready.'],
+      ['desk', 'Every order in one place', 'QR, online and phone orders are pinned up as notes, each with the time left. With your own store connected, Uber Eats orders join them.'],
+      ['kitchen', 'A screen for the kitchen', 'Tickets on a board instead of paper. Cooks cross off a line, late orders are stamped, and the counter sees when food is ready. In Settings, look for Kitchen screen.'],
     ],
     made: 'Names, orders and amounts in these pictures are made up.',
     faqTitle: 'Good to know',
@@ -58,6 +61,7 @@ const TEXT = {
       ['Where does what I enter go?', 'Nowhere. The trial’s orders and settings stay on your computer or tablet.'],
       ['How do I start over?', 'On Windows, sign in as the manager and choose Settings, then Reset sample sales. On Android, tap Leave the trial at the top and open Ourea again.'],
       ['Can I print or use a card terminal?', 'Receipts and kitchen tickets appear on screen in the trial. We connect your printer and card terminal when your store is set up.'],
+      ['What needs my own store?', 'Real card payments, Uber Eats, customers ordering from their phones, and Beaver, the assistant, answering more than today’s sales. We show you these when you talk to us.'],
       ['How do I remove it?', 'In Windows, open Settings, then Apps, and uninstall Ourea. It tells you which folder still holds the trial’s data, so you can delete that too. On Android, uninstall it like any other app; its data goes with it.'],
       ['Do I install something else for my store?', 'No. Once we have set your store up, the same program connects to it: from Settings on Windows; on Android, leave the trial and choose Connect my store.'],
     ],
@@ -65,7 +69,7 @@ const TEXT = {
     steps: [
       ['Open the file', `Double-click Ourea-Setup-${WIN.version}.exe and choose Install.`],
       ['Let it run', 'If “Windows protected your PC” appears, make sure the file came from goldsky.ca, then choose “More info” and “Run anyway”.'],
-      ['Sign in with your PIN', 'Email info@goldsky.ca with your restaurant’s name and city, and we send you the PIN. Ourea opens in Chinese; a manager can switch it to English in Settings.'],
+      ['Sign in with your PIN', 'Email info@goldsky.ca with your restaurant’s name and city, and we send you the PIN. Choose 中文 or English at the top right of the sign in page.'],
     ],
     aStepsTitle: 'Install it on Android',
     aSteps: [
@@ -81,11 +85,12 @@ const TEXT = {
   },
   zh: {
     title: '在您自己的电脑或平板上试用 Ourea',
-    lead: '装好就是一家样板餐馆“福满楼”：点菜、分单、收款，随便试。登录密码请发邮件索取，不会真的扣款。',
+    lead: '装好就是一家样板餐馆“福满楼”：点菜、分单、收款、接网单、看厨房屏，随便试。登录密码请发邮件索取，不会真的扣款。',
     win: {
       text: '装在收银台的电脑上，或家里的电脑上都行。',
       meta: `Windows 10 或 11（64 位） · ${WIN.version} 版 · ${WIN.size}`,
       button: '下载 Windows 版',
+      alt: 'Windows 上的 Ourea：样板餐馆的登录页，有菜品照片、时间和钢面键盘',
       pin: '发邮件索取试用密码',
       subject: '索取 Ourea 试用密码',
       body: '餐馆名称：\n所在城市：\n电话：\n大概几张桌子：\n',
@@ -95,7 +100,7 @@ const TEXT = {
       text: '装在安卓平板上，横着用。',
       meta: `Android 7.1 或更新 · ${APK.version} 版 · ${APK.size}`,
       button: '下载安卓版',
-      note: '用 SUNMI 或 WizarPOS 机器？联系我们，由我们帮您装。',
+      alt: '安卓平板上的 Ourea：2 桌的订单和看图点菜',
     },
     shotsTitle: '五分钟，在“福满楼”走一遍',
     shots: [
@@ -111,12 +116,15 @@ const TEXT = {
       ['orders', '查一单，退个款', '当天付过的单都在这里，也能翻到上周同一天。可以整单退，也可以只退几道菜。'],
       ['floor', '摆出您自己的店', '用经理密码登录，拖动桌子、换形状、转角度，再加上吧台。'],
       ['today', '今天生意怎么样', '每小时卖了多少、客人怎么付的、小费多少、哪道菜最好卖。'],
+      ['journal', '手账', '给下一班留的话、待办、开店和打烊的检查表、买东西花的钱，都记在这里。'],
+      ['beaver', '问问小海狸', '今天生意怎么样，问它就行。试用版里它只知道今天的生意，连上您的门店后能答的更多。'],
+      ['dark', '深色外观', '店里灯光暗时不刺眼。Windows 在“设置”的“外观”里选，安卓在“设置”的界面主题里选。'],
     ],
-    storeTitle: '连上您的门店以后',
-    storeText: '下面这些要用到您门店的账号，所以试用版里没有。您联系我们时，我们演示给您看。',
+    storeTitle: '接单和厨房',
+    storeText: '在试用版里点“来一张示例单”，就会进来一张单：桌上扫码点的，或自家网站来的。',
     store: [
-      ['desk', '各处来的单，一处接', '桌上扫码、自家网站、Uber Eats 和电话订单，都变成一张张便签，还剩多少时间一眼看到。'],
-      ['kitchen', '厨房屏', '厨房单贴在板上，不用纸。做好一道划一道，超时的盖上红章，整单做好前台会收到提醒。'],
+      ['desk', '各处来的单，一处接', '扫码、网单和电话订单，都变成一张张钉在板上的便签，还剩多少时间一眼看到。连上您的门店后，Uber Eats 的单也在这里。'],
+      ['kitchen', '厨房屏', '厨房单贴在板上，不用纸。做好一道划一道，超时的盖上红章，整单做好前台会看到提醒。在“设置”里找“厨房屏”。'],
     ],
     made: '图中的人名、订单和金额都是虚构的。',
     faqTitle: '您可能想问',
@@ -125,6 +133,7 @@ const TEXT = {
       ['我录入的内容会传到哪里？', '哪里都不传。试用的订单和设置只留在您的电脑或平板上。'],
       ['想从头再来怎么办？', 'Windows：用经理密码登录，在“设置”里点“重置示例数据”。安卓：点顶上的“退出试用”，再打开 Ourea。'],
       ['试用时能打印、能刷卡吗？', '试用时小票和厨房单显示在屏幕上。打印机和刷卡机等您开店时，由我们帮您接。'],
+      ['哪些要连上自己的门店才有？', '真的刷卡、Uber Eats、客人用自己的手机点单，还有小海狸回答今天生意以外的问题。您联系我们时，我们演示给您看。'],
       ['怎么删掉？', '在 Windows 的“设置”里打开“应用”，卸载 Ourea。卸载后会告诉您试用数据还在哪个文件夹，不要了可以一起删。安卓版和别的应用一样卸载，数据会一起删掉。'],
       ['正式开店要另装一个吗？', '不用。我们把您的门店开通后，同一个程序就能连：Windows 在“设置”里连接，安卓先退出试用，再选“连接我的门店”。'],
     ],
@@ -132,7 +141,7 @@ const TEXT = {
     steps: [
       ['打开文件', `双击 Ourea-Setup-${WIN.version}.exe，点“安装”。`],
       ['允许运行', '如果出现“Windows 已保护你的电脑”，先确认文件是从 goldsky.ca 下载的，再点“更多信息”，然后点“仍要运行”。'],
-      ['输入试用密码', '发邮件到 info@goldsky.ca，写上餐馆名称和所在城市，我们把密码发给您，输入就能进“福满楼”。'],
+      ['输入试用密码', '发邮件到 info@goldsky.ca，写上餐馆名称和所在城市，我们把密码发给您，输入就能进“福满楼”。登录页右上角可以换成英文。'],
     ],
     aStepsTitle: '在安卓平板上安装',
     aSteps: [
@@ -228,6 +237,14 @@ export function OureaDownload() {
               </h2>
               <p className="body-3 mt-4 text-ink-soft">{t.win.text}</p>
               <p className="body-6 mt-2 text-ink-soft">{t.win.meta}</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/images/ourea/win-login-${lang}.webp`}
+                alt={t.win.alt}
+                width={1366}
+                height={768}
+                className="mt-6 h-auto w-full rounded-xl border border-line"
+              />
               <div className="mt-auto pt-8">
                 <div className="flex flex-wrap gap-3">
                   <Button href={WIN.url}>
@@ -249,15 +266,18 @@ export function OureaDownload() {
               </h2>
               <p className="body-3 mt-4 text-ink-soft">{t.android.text}</p>
               <p className="body-6 mt-2 text-ink-soft">{t.android.meta}</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/images/ourea/android-${lang}.webp`}
+                alt={t.android.alt}
+                width={1366}
+                height={676}
+                className="mt-6 h-auto w-full rounded-xl border border-line"
+              />
               <div className="mt-auto pt-8">
                 <Button href={APK.url} variant="secondary">
                   <DownloadSimple size={20} weight="bold" /> {t.android.button}
                 </Button>
-                <p className="body-5 mt-4 text-ink-soft">
-                  <Link href="/ourea#talk" className="underline underline-offset-4 hover:text-ink">
-                    {t.android.note}
-                  </Link>
-                </p>
               </div>
             </div>
           </div>
