@@ -9,8 +9,8 @@ export const OUREA_WINDOWS = {
 };
 // The PINs of the sample restaurant are not on the page or in the apps: visitors ask for them by email.
 export const OUREA_ANDROID = {
-  version: '1.0.1',
+  version: '1.0.2',
   size: '38 MB',
-  sha256: '756f8a9efcf777125c2131e69aa58e48b1e6028fb42aee43ae4833b5fad38ec3',
-  url: 'https://github.com/Hanzg20/ourea-releases/releases/download/android-v1.0.1/Ourea-1.0.1.apk',
+  sha256: '7a80863958b5bf897d960a14e65ac52dcb022384a3c80ac4e5891ae007ed07a2',
+  url: 'https://github.com/Hanzg20/ourea-releases/releases/download/android-v1.0.2/Ourea-1.0.2.apk',
 };
