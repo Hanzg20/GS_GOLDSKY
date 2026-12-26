@@ -1,10 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { AndroidLogo, DownloadSimple, WindowsLogo } from '@phosphor-icons/react/dist/ssr';
+import { AndroidLogo, DownloadSimple, EnvelopeSimple, WindowsLogo } from '@phosphor-icons/react/dist/ssr';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { Button } from '@/components/ui/Button';
-import { OUREA_WINDOWS as WIN } from '@/lib/ourea';
+import { OUREA_ANDROID as APK, OUREA_WINDOWS as WIN } from '@/lib/ourea';
 import { cn } from '@/lib/utils';
 
 // English and Chinese on one page; /ourea/download?lang=zh opens it in Chinese.
@@ -12,18 +13,22 @@ type Lang = 'en' | 'zh';
 
 const TEXT = {
   en: {
-    title: 'Try Ourea on your own computer',
-    lead: 'Install it and a sample restaurant is open: take orders, split a bill, try a payment. No sign up, and nothing is charged.',
+    title: 'Try Ourea on your own computer or tablet',
+    lead: 'Install it and a sample restaurant is open: take orders, split a bill, try a payment. Email us for the PIN; nothing is charged.',
     win: {
       text: 'For the computer at your counter, or the one at home.',
       meta: `Windows 10 or 11, 64-bit · Version ${WIN.version} · ${WIN.size}`,
       button: 'Download for Windows',
+      pin: 'Email us for the PIN',
+      subject: 'Ourea trial PIN',
+      body: 'Restaurant name:\nCity:\nPhone:\nNumber of tables:\n',
       other: 'You are not on a Windows computer now. Open this page there to download.',
     },
     android: {
-      text: 'For an Android tablet, a SUNMI desktop POS or a WizarPOS terminal.',
-      meta: 'Set up by us, with your own menu',
-      button: 'Arrange a trial',
+      text: 'For an Android tablet held sideways.',
+      meta: `Android 7.1 or later · Version ${APK.version} · ${APK.size}`,
+      button: 'Download for Android',
+      note: 'SUNMI or WizarPOS terminal? Talk to us, we set it up.',
     },
     shotsTitle: 'Five minutes in the sample restaurant',
     shots: [
@@ -50,36 +55,47 @@ const TEXT = {
     faqTitle: 'Good to know',
     faq: [
       ['Does the trial need the internet?', 'Only to download it and to get newer versions. The sample restaurant itself runs without it.'],
-      ['Where does what I enter go?', 'Nowhere. The trial’s orders and settings stay on your computer.'],
-      ['How do I start over?', 'Sign in as the manager and choose Settings, then Reset sample sales.'],
+      ['Where does what I enter go?', 'Nowhere. The trial’s orders and settings stay on your computer or tablet.'],
+      ['How do I start over?', 'On Windows, sign in as the manager and choose Settings, then Reset sample sales. On Android, tap Leave the trial at the top and open Ourea again.'],
       ['Can I print or use a card terminal?', 'Receipts and kitchen tickets appear on screen in the trial. We connect your printer and card terminal when your store is set up.'],
-      ['How do I remove it?', 'In Windows, open Settings, then Apps, and uninstall Ourea. It tells you which folder still holds the trial’s data, so you can delete that too.'],
-      ['Do I install something else for my store?', 'No. The same program connects to your store from its Settings, once we have set your store up.'],
+      ['How do I remove it?', 'In Windows, open Settings, then Apps, and uninstall Ourea. It tells you which folder still holds the trial’s data, so you can delete that too. On Android, uninstall it like any other app; its data goes with it.'],
+      ['Do I install something else for my store?', 'No. Once we have set your store up, the same program connects to it: from Settings on Windows; on Android, leave the trial and choose Connect my store.'],
     ],
     stepsTitle: 'Install it on Windows',
     steps: [
       ['Open the file', `Double-click Ourea-Setup-${WIN.version}.exe and choose Install.`],
       ['Let it run', 'If “Windows protected your PC” appears, make sure the file came from goldsky.ca, then choose “More info” and “Run anyway”.'],
-      ['Enter the demo PIN', 'It is written on the sign in screen. Ourea opens in Chinese; a manager can switch it to English in Settings.'],
+      ['Sign in with your PIN', 'Email info@goldsky.ca with your restaurant’s name and city, and we send you the PIN. Ourea opens in Chinese; a manager can switch it to English in Settings.'],
     ],
+    aStepsTitle: 'Install it on Android',
+    aSteps: [
+      ['Open the file', `When the download is done, open Ourea-${APK.version}.apk from the notification or the Downloads folder.`],
+      ['Allow this one install', 'Android asks because the file does not come from an app store. Make sure you got it from goldsky.ca, then allow your browser to install it. You can turn that off again afterwards.'],
+      ['Choose Try the sample restaurant', 'Then sign in with the PIN we emailed you; it is the same one as on Windows. “Connect my store” is for stores we have set up.'],
+    ],
+    aWhy: 'The Android version does not update itself yet: come back here for a newer one. To check the file, its SHA-256 is:',
     why: 'Windows warns because the installer is not code signed yet, so it cannot tell who made it. Please do not run a copy from anywhere else. To check the file, its SHA-256 is:',
     nextTitle: 'Ready to use it in your store?',
     next: 'We load your menu, staff and tables, then connect and test your card terminal and printer with you before you open.',
     contact: 'Talk to our team',
   },
   zh: {
-    title: '在您自己的电脑上试用 Ourea',
-    lead: '装好就是一家样板餐馆“福满楼”：点菜、分单、收款，随便试。不用注册，也不会真的扣款。',
+    title: '在您自己的电脑或平板上试用 Ourea',
+    lead: '装好就是一家样板餐馆“福满楼”：点菜、分单、收款，随便试。登录密码请发邮件索取，不会真的扣款。',
     win: {
       text: '装在收银台的电脑上，或家里的电脑上都行。',
       meta: `Windows 10 或 11（64 位） · ${WIN.version} 版 · ${WIN.size}`,
       button: '下载 Windows 版',
+      pin: '发邮件索取试用密码',
+      subject: '索取 Ourea 试用密码',
+      body: '餐馆名称：\n所在城市：\n电话：\n大概几张桌子：\n',
       other: '您现在用的不是 Windows 电脑，请到 Windows 电脑上打开本页下载。',
     },
     android: {
-      text: '用在安卓平板、SUNMI 台式收银机或 WizarPOS 刷卡机上。',
-      meta: '由我们帮您装好，放上您自己的菜单',
-      button: '预约试用',
+      text: '装在安卓平板上，横着用。',
+      meta: `Android 7.1 或更新 · ${APK.version} 版 · ${APK.size}`,
+      button: '下载安卓版',
+      note: '用 SUNMI 或 WizarPOS 机器？联系我们，由我们帮您装。',
     },
     shotsTitle: '五分钟，在“福满楼”走一遍',
     shots: [
@@ -106,18 +122,25 @@ const TEXT = {
     faqTitle: '您可能想问',
     faq: [
       ['试用要联网吗？', '下载和更新时要联网，“福满楼”本身不联网也能用。'],
-      ['我录入的内容会传到哪里？', '哪里都不传。试用的订单和设置只留在您的电脑上。'],
-      ['想从头再来怎么办？', '用经理密码登录，在“设置”里点“重置示例数据”。'],
+      ['我录入的内容会传到哪里？', '哪里都不传。试用的订单和设置只留在您的电脑或平板上。'],
+      ['想从头再来怎么办？', 'Windows：用经理密码登录，在“设置”里点“重置示例数据”。安卓：点顶上的“退出试用”，再打开 Ourea。'],
       ['试用时能打印、能刷卡吗？', '试用时小票和厨房单显示在屏幕上。打印机和刷卡机等您开店时，由我们帮您接。'],
-      ['怎么删掉？', '在 Windows 的“设置”里打开“应用”，卸载 Ourea。卸载后会告诉您试用数据还在哪个文件夹，不要了可以一起删。'],
-      ['正式开店要另装一个吗？', '不用。我们把您的门店开通后，在同一个程序的“设置”里连接就行。'],
+      ['怎么删掉？', '在 Windows 的“设置”里打开“应用”，卸载 Ourea。卸载后会告诉您试用数据还在哪个文件夹，不要了可以一起删。安卓版和别的应用一样卸载，数据会一起删掉。'],
+      ['正式开店要另装一个吗？', '不用。我们把您的门店开通后，同一个程序就能连：Windows 在“设置”里连接，安卓先退出试用，再选“连接我的门店”。'],
     ],
     stepsTitle: '在 Windows 上安装',
     steps: [
       ['打开文件', `双击 Ourea-Setup-${WIN.version}.exe，点“安装”。`],
       ['允许运行', '如果出现“Windows 已保护你的电脑”，先确认文件是从 goldsky.ca 下载的，再点“更多信息”，然后点“仍要运行”。'],
-      ['输入演示密码', '登录页上写着演示密码，输入就能进“福满楼”。'],
+      ['输入试用密码', '发邮件到 info@goldsky.ca，写上餐馆名称和所在城市，我们把密码发给您，输入就能进“福满楼”。'],
     ],
+    aStepsTitle: '在安卓平板上安装',
+    aSteps: [
+      ['打开文件', `下载完成后，从通知栏或“下载”文件夹打开 Ourea-${APK.version}.apk。`],
+      ['允许这次安装', '安卓会询问，因为文件不是从应用商店来的。先确认是从 goldsky.ca 下载的，再允许浏览器安装。装好后可以把这个权限关掉。'],
+      ['选“试用样板餐馆”', '再输入我们发给您的密码，和 Windows 版是同一个。“连接我的门店”给已经开通的门店用。'],
+    ],
+    aWhy: '安卓版还不会自动更新，要新版请再来本页下载。想核对文件，SHA-256 是：',
     why: 'Windows 会提醒，是因为安装包还没有代码签名，它认不出发布者。请不要运行从别处得到的安装包。想核对文件，SHA-256 是：',
     nextTitle: '准备在店里用？',
     next: '我们把您的菜单、员工和桌台设好，再和您一起接上刷卡机和打印机，测试好了才开店。',
@@ -206,9 +229,17 @@ export function OureaDownload() {
               <p className="body-3 mt-4 text-ink-soft">{t.win.text}</p>
               <p className="body-6 mt-2 text-ink-soft">{t.win.meta}</p>
               <div className="mt-auto pt-8">
-                <Button href={WIN.url}>
-                  <DownloadSimple size={20} weight="bold" /> {t.win.button}
-                </Button>
+                <div className="flex flex-wrap gap-3">
+                  <Button href={WIN.url}>
+                    <DownloadSimple size={20} weight="bold" /> {t.win.button}
+                  </Button>
+                  <Button
+                    href={`mailto:info@goldsky.ca?subject=${encodeURIComponent(t.win.subject)}&body=${encodeURIComponent(t.win.body)}`}
+                    variant="secondary"
+                  >
+                    <EnvelopeSimple size={20} /> {t.win.pin}
+                  </Button>
+                </div>
                 {!windows && <p className="body-5 mt-4 text-ink">{t.win.other}</p>}
               </div>
             </div>
@@ -219,9 +250,14 @@ export function OureaDownload() {
               <p className="body-3 mt-4 text-ink-soft">{t.android.text}</p>
               <p className="body-6 mt-2 text-ink-soft">{t.android.meta}</p>
               <div className="mt-auto pt-8">
-                <Button href="/ourea#talk" variant="secondary">
-                  {t.android.button}
+                <Button href={APK.url} variant="secondary">
+                  <DownloadSimple size={20} weight="bold" /> {t.android.button}
                 </Button>
+                <p className="body-5 mt-4 text-ink-soft">
+                  <Link href="/ourea#talk" className="underline underline-offset-4 hover:text-ink">
+                    {t.android.note}
+                  </Link>
+                </p>
               </div>
             </div>
           </div>
@@ -290,6 +326,22 @@ export function OureaDownload() {
           </ol>
           <p className="body-6 mt-10 max-w-[760px] text-pretty text-ink-soft">
             {t.why} <code className="break-all text-xs">{WIN.sha256}</code>
+          </p>
+          <h2 className="heading-3 mt-16 md:mt-24">
+            {t.aStepsTitle}
+          </h2>
+          <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {t.aSteps.map(([title, text], i) => (
+              <li key={i} className="border-t border-line-strong pt-4">
+                <h3 className="title-2">
+                  {i + 1}. {title}
+                </h3>
+                <p className="body-3 mt-2 text-pretty text-ink-soft">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="body-6 mt-10 max-w-[760px] text-pretty text-ink-soft">
+            {t.aWhy} <code className="break-all text-xs">{APK.sha256}</code>
           </p>
         </div>
       </section>
