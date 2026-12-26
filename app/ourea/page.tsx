@@ -192,7 +192,7 @@ const DEVICES: { id: string; maker: string; model: string; role: string; specs: 
 ];
 
 const HARDWARE = [
-  { icon: DeviceTablet, title: 'The counter', text: 'A SUNMI desktop POS such as the D3 Pro, an Android tablet or a countertop terminal runs Ourea POS.' },
+  { icon: DeviceTablet, title: 'The counter', text: 'A SUNMI desktop POS such as the D3 Pro, an Android tablet, a countertop terminal or a Windows computer runs Ourea POS.' },
   { icon: CreditCard, title: 'Other terminals', text: 'PAX IM30 and ID TECH NEO2 and NEO3 run Iris and take payments too.' },
   { icon: Printer, title: 'Printers', text: 'Network receipt and kitchen printers (ESC/POS), or the terminal’s own.' },
   { icon: CashRegister, title: 'Cash drawer', text: 'Floats, cash in and out, and a counted drawer at every shift.' },
@@ -210,6 +210,14 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: 'Can I use the terminal I already have?',
     a: 'Ourea runs on SUNMI desktop POS such as the D3 Pro, the WizarPOS Q2, Q3 Pro and Q3mini, and terminals from PAX and ID TECH, from Android 7.1 up. Tell us the model and we will confirm it before you buy anything.',
+  },
+  {
+    q: 'Can I try it before I talk to anyone?',
+    a: 'Yes, on a computer with Windows 10 or 11. Download Ourea at goldsky.ca/ourea/download and a sample restaurant is ready inside. There is no sign up and nothing is charged.',
+  },
+  {
+    q: 'Can I keep the Windows computer I already have?',
+    a: 'Ourea for restaurants also runs on Windows 10 and 11. Tell us which computer, card terminal and printer you use, and we test them with you before you open with it.',
   },
   {
     q: 'Who processes the card payments?',
@@ -267,6 +275,9 @@ export default function OureaPage() {
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Button href="#talk">
                 Book a demo <ArrowRight size={18} weight="bold" />
+              </Button>
+              <Button href="/ourea/download" variant="secondary">
+                Try it free
               </Button>
               <a href="#screens" className="body-5 group inline-flex items-center gap-1 text-brand-dark">
                 See the real screens
