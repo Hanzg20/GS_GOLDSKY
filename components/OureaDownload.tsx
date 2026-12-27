@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AndroidLogo, DownloadSimple, EnvelopeSimple, WindowsLogo } from '@phosphor-icons/react/dist/ssr';
+import { AndroidLogo, ArrowDown, DownloadSimple, EnvelopeSimple, Moped, WindowsLogo } from '@phosphor-icons/react/dist/ssr';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { Button } from '@/components/ui/Button';
 import { OUREA_ANDROID as APK, OUREA_WINDOWS as WIN } from '@/lib/ourea';
@@ -48,12 +48,22 @@ const TEXT = {
       ['beaver', 'Ask Beaver', 'Our assistant tells you how the day is going. In the trial it knows today’s sales; with your own store, much more.'],
       ['dark', 'A dark look', 'Easier on the eyes in a dim room. On Windows choose Settings, then Look; on Android, Settings, then UI theme.'],
     ],
-    storeTitle: 'Orders from everywhere, and the kitchen',
-    storeText: 'Tap Sample order in the trial and one comes in, from a table’s QR code or from your online store.',
-    store: [
-      ['desk', 'Every order in one place', 'QR, online and phone orders are pinned up as notes, each with the time left. With your own store connected, Uber Eats orders join them.'],
-      ['kitchen', 'A screen for the kitchen', 'Tickets on a board instead of paper. Cooks cross off a line, late orders are stamped, and the counter sees when food is ready. In Settings, look for Kitchen screen.'],
+    storeTitle: 'Your guests order. Ourea gets it.',
+    storeText: 'The app you download here is the counter. Guests install nothing: they scan or open a link, and the order appears on Ourea.',
+    ways: [
+      ['scan', 'At the table: scan the QR code', 'Each table has its own code. Guests read the menu in English, French, Chinese or Arabic, and tell Beaver what they want.'],
+      ['online', 'At home: your own ordering page', 'Pickup or delivery, paid online before you cook. The page carries your name.'],
     ],
+    uber: ['Uber Eats', 'Coming soon', 'Uber Eats orders will join the same screen, so there is no second tablet to watch.'],
+    lands: ['desk', 'All of it on one screen', 'Each order is a note with the time left. Accept it, and the guest’s phone says it is being made.'],
+    kitchen: ['kitchen', 'Then on to the kitchen', 'Tickets on a board instead of paper. Cooks cross off a line, and the counter sees when food is ready.'],
+    demo: {
+      title: 'Order as a guest, now',
+      text: 'This is the real ordering page, for our sample restaurant. Point your phone at the code, talk to Beaver and fill a cart. No food is made, so please stop before paying.',
+      button: 'Open the ordering page',
+      alt: 'QR code that opens the sample restaurant’s ordering page',
+      note: 'The trial app works on its own and does not receive these orders. Tap Sample order in the trial to see one come in. Once your store is connected, real orders arrive by themselves.',
+    },
     made: 'Names, orders and amounts in these pictures are made up.',
     faqTitle: 'Good to know',
     faq: [
@@ -61,7 +71,7 @@ const TEXT = {
       ['Where does what I enter go?', 'Nowhere. The trial’s orders and settings stay on your computer or tablet.'],
       ['How do I start over?', 'On Windows, sign in as the manager and choose Settings, then Reset sample sales. On Android, tap Leave the trial at the top and open Ourea again.'],
       ['Can I print or use a card terminal?', 'Receipts and kitchen tickets appear on screen in the trial. We connect your printer and card terminal when your store is set up.'],
-      ['What needs my own store?', 'Real card payments, Uber Eats, customers ordering from their phones, and Beaver, the assistant, answering more than today’s sales. We show you these when you talk to us.'],
+      ['What needs my own store?', 'Real card payments, customers ordering from their phones, and Beaver, the assistant, answering more than today’s sales. We show you these when you talk to us.'],
       ['How do I remove it?', 'In Windows, open Settings, then Apps, and uninstall Ourea. It tells you which folder still holds the trial’s data, so you can delete that too. On Android, uninstall it like any other app; its data goes with it.'],
       ['Do I install something else for my store?', 'No. Once we have set your store up, the same program connects to it: from Settings on Windows; on Android, leave the trial and choose Connect my store.'],
     ],
@@ -120,12 +130,22 @@ const TEXT = {
       ['beaver', '问问小海狸', '今天生意怎么样，问它就行。试用版里它只知道今天的生意，连上您的门店后能答的更多。'],
       ['dark', '深色外观', '店里灯光暗时不刺眼。Windows 在“设置”的“外观”里选，安卓在“设置”的界面主题里选。'],
     ],
-    storeTitle: '接单和厨房',
-    storeText: '在试用版里点“来一张示例单”，就会进来一张单：桌上扫码点的，或自家网站来的。',
-    store: [
-      ['desk', '各处来的单，一处接', '扫码、网单和电话订单，都变成一张张钉在板上的便签，还剩多少时间一眼看到。连上您的门店后，Uber Eats 的单也在这里。'],
-      ['kitchen', '厨房屏', '厨房单贴在板上，不用纸。做好一道划一道，超时的盖上红章，整单做好前台会看到提醒。在“设置”里找“厨房屏”。'],
+    storeTitle: '客人下单，Ourea 接单',
+    storeText: '您在这里下载的，是收银台用的 Ourea。客人什么都不用装：扫码或打开链接就能点，订单会出现在 Ourea 上。',
+    ways: [
+      ['scan', '在店里：扫桌上的二维码', '每张桌子有自己的码。菜单有中、英、法、阿拉伯四种语言，想吃什么跟小海狸说一句就行。'],
+      ['online', '在家里：您自己的点餐页', '自取或外送，先在网上付好钱，您再开火。页面上是您自己的店名。'],
     ],
+    uber: ['Uber Eats', '即将上线', 'Uber Eats 的单也会进同一个屏幕，不用再多看一台平板。'],
+    lands: ['desk', '全部进到同一个屏幕', '每张单是一张便签，写着还剩多少时间。您一接单，客人的手机上就显示正在做。'],
+    kitchen: ['kitchen', '再送到厨房', '厨房单贴在板上，不用纸。做好一道划一道，整单做好前台会看到提醒。'],
+    demo: {
+      title: '现在就当一回客人',
+      text: '这是真的点餐页，店是我们的样板餐馆“福满楼”。用手机扫一扫，跟小海狸说说话，把菜加进购物车。店里不会真的出餐，请不要付款。',
+      button: '打开点餐页',
+      alt: '二维码：打开样板餐馆的点餐页',
+      note: '试用版自己独立运行，收不到这里下的单。想看订单进来，请在试用版里点“来一张示例单”。连上您自己的门店后，真的订单会自动进来。',
+    },
     made: '图中的人名、订单和金额都是虚构的。',
     faqTitle: '您可能想问',
     faq: [
@@ -133,7 +153,7 @@ const TEXT = {
       ['我录入的内容会传到哪里？', '哪里都不传。试用的订单和设置只留在您的电脑或平板上。'],
       ['想从头再来怎么办？', 'Windows：用经理密码登录，在“设置”里点“重置示例数据”。安卓：点顶上的“退出试用”，再打开 Ourea。'],
       ['试用时能打印、能刷卡吗？', '试用时小票和厨房单显示在屏幕上。打印机和刷卡机等您开店时，由我们帮您接。'],
-      ['哪些要连上自己的门店才有？', '真的刷卡、Uber Eats、客人用自己的手机点单，还有小海狸回答今天生意以外的问题。您联系我们时，我们演示给您看。'],
+      ['哪些要连上自己的门店才有？', '真的刷卡、客人用自己的手机点单，还有小海狸回答今天生意以外的问题。您联系我们时，我们演示给您看。'],
       ['怎么删掉？', '在 Windows 的“设置”里打开“应用”，卸载 Ourea。卸载后会告诉您试用数据还在哪个文件夹，不要了可以一起删。安卓版和别的应用一样卸载，数据会一起删掉。'],
       ['正式开店要另装一个吗？', '不用。我们把您的门店开通后，同一个程序就能连：Windows 在“设置”里连接，安卓先退出试用，再选“连接我的门店”。'],
     ],
@@ -185,6 +205,74 @@ function Cards({ items, lang, className }: { items: readonly Item[]; lang: Lang;
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Where a guest's order comes from and where it lands: phones, the counter, the kitchen. */
+function Orders({ lang }: { lang: Lang }) {
+  const t = TEXT[lang];
+  return (
+    <section aria-labelledby="store-title" className="border-t border-line px-4 py-16 md:py-24">
+      <div className="mx-auto max-w-content">
+        <h2 id="store-title" className="heading-3 text-balance">
+          {t.storeTitle}
+        </h2>
+        <p className="body-3 mt-4 max-w-[680px] text-pretty text-ink-soft">{t.storeText}</p>
+
+        <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {t.ways.map(([name, title, text]) => (
+            <li key={name} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-panel px-6 pt-6">
+              <h3 className="title-2 text-balance">{title}</h3>
+              <p className="body-3 mt-2 text-pretty text-ink-soft">{text}</p>
+              <div className="mx-auto mt-auto h-[340px] w-full max-w-[240px] overflow-hidden pt-6">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/images/ourea/order-${name}-${lang}.webp`}
+                  alt={title}
+                  width={585}
+                  height={1266}
+                  loading="lazy"
+                  className="h-auto w-full rounded-t-3xl border border-b-0 border-line"
+                />
+              </div>
+            </li>
+          ))}
+          <li className="flex flex-col rounded-2xl border border-dashed border-line p-6">
+            <h3 className="title-2">{t.uber[0]}</h3>
+            <p className="body-3 mt-2 text-pretty text-ink-soft">{t.uber[2]}</p>
+            <div className="flex flex-1 flex-col items-center justify-center gap-4 py-10 text-ink-soft">
+              <Moped size={72} aria-hidden />
+              <span className="button-sm rounded-full border border-line px-4 py-2">{t.uber[1]}</span>
+            </div>
+          </li>
+        </ul>
+
+        <ArrowDown size={40} className="mx-auto my-6 text-brand" aria-hidden />
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr]">
+          {[t.lands, t.kitchen].map(([name, title, text]) => (
+            <div key={name} className="flex flex-col">
+              <Shot name={name} lang={lang} alt={title} />
+              <h3 className="title-2 mt-5 text-balance">{title}</h3>
+              <p className="body-3 mt-2 text-pretty text-ink-soft">{text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-14 flex flex-col items-start gap-6 rounded-2xl border border-line bg-paper-deep p-6 md:flex-row md:items-center md:gap-10 md:p-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/ourea/order-demo-qr.png" alt={t.demo.alt} width={330} height={330} className="hidden h-44 w-44 shrink-0 rounded-xl md:block" />
+          <div>
+            <h3 className="heading-5 text-balance">{t.demo.title}</h3>
+            <p className="body-3 mt-3 max-w-[680px] text-pretty text-ink-soft">{t.demo.text}</p>
+            <div className="mt-5">
+              <Button href="https://scan-order.si-sky.com/?s=ourea">{t.demo.button}</Button>
+            </div>
+            <p className="body-5 mt-5 max-w-[680px] text-pretty text-ink">{t.demo.note}</p>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -284,6 +372,8 @@ export function OureaDownload() {
         </div>
       </section>
 
+      <Orders lang={lang} />
+
       <section aria-labelledby="walk-title" className="border-y border-line bg-paper-deep px-4 py-16 md:py-24">
         <div className="mx-auto max-w-content">
           <h2 id="walk-title" className="heading-3 text-balance">
@@ -318,16 +408,7 @@ export function OureaDownload() {
         </div>
       </section>
 
-      <section aria-labelledby="store-title" className="border-y border-line bg-paper-deep px-4 py-16 md:py-24">
-        <div className="mx-auto max-w-content">
-          <h2 id="store-title" className="heading-3 text-balance">
-            {t.storeTitle}
-          </h2>
-          <p className="body-3 mt-4 max-w-[680px] text-pretty text-ink-soft">{t.storeText}</p>
-          <Cards items={t.store} lang={lang} />
-          <p className="body-6 mt-10 text-ink-soft">{t.made}</p>
-        </div>
-      </section>
+      <p className="body-6 mx-auto max-w-content px-4 pb-16 text-ink-soft">{t.made}</p>
 
       <section aria-labelledby="install-title" className="px-4 py-16 md:py-24">
         <div className="mx-auto max-w-content">
