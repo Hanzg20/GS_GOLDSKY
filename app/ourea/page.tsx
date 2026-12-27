@@ -233,7 +233,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Do Uber Eats and DoorDash orders come in?',
-    a: 'Not yet. Your own online ordering page for pickup and delivery works today; the delivery platforms are coming soon.',
+    a: 'Uber Eats orders come into Ourea, on the same screen as your own online orders; we connect it once Uber approves your store. DoorDash is coming later.',
   },
   {
     q: 'How much does it cost?',

@@ -125,7 +125,7 @@ const PLATFORM = [
   { title: 'Members and coupons', text: 'Member balances, points and coupons work across the lines.' },
 ];
 
-const NEXT = ['Self serve laundry', 'EV charging', 'Uber Eats and DoorDash orders', 'Pay at the table from the guest’s phone'];
+const NEXT = ['Self serve laundry', 'EV charging', 'DoorDash orders', 'Pay at the table from the guest’s phone'];
 
 function Points({ items }: { items: string[] }) {
   return (

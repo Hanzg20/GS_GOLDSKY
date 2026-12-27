@@ -54,7 +54,7 @@ const TEXT = {
       ['scan', 'At the table: scan the QR code', 'Each table has its own code. Guests read the menu in English, French, Chinese or Arabic, and tell Beaver what they want.'],
       ['online', 'At home: your own ordering page', 'Pickup or delivery, paid online before you cook. The page carries your name.'],
     ],
-    uber: ['Uber Eats', 'Coming soon', 'Uber Eats orders will join the same screen, so there is no second tablet to watch.'],
+    uber: ['Uber Eats', 'Connected once Uber approves your store', 'Uber Eats orders come into the same screen: accept them there, and the kitchen gets the ticket. No second tablet to watch.'],
     lands: ['desk', 'All of it on one screen', 'Each order is a note with the time left. Accept it, and the guest’s phone says it is being made.'],
     kitchen: ['kitchen', 'Then on to the kitchen', 'Tickets on a board instead of paper. Cooks cross off a line, and the counter sees when food is ready.'],
     demo: {
@@ -71,7 +71,7 @@ const TEXT = {
       ['Where does what I enter go?', 'Nowhere. The trial’s orders and settings stay on your computer or tablet.'],
       ['How do I start over?', 'On Windows, sign in as the manager and choose Settings, then Reset sample sales. On Android, tap Leave the trial at the top and open Ourea again.'],
       ['Can I print or use a card terminal?', 'Receipts and kitchen tickets appear on screen in the trial. We connect your printer and card terminal when your store is set up.'],
-      ['What needs my own store?', 'Real card payments, customers ordering from their phones, and Beaver, the assistant, answering more than today’s sales. We show you these when you talk to us.'],
+      ['What needs my own store?', 'Real card payments, Uber Eats, customers ordering from their phones, and Beaver, the assistant, answering more than today’s sales. We show you these when you talk to us.'],
       ['How do I remove it?', 'In Windows, open Settings, then Apps, and uninstall Ourea. It tells you which folder still holds the trial’s data, so you can delete that too. On Android, uninstall it like any other app; its data goes with it.'],
       ['Do I install something else for my store?', 'No. Once we have set your store up, the same program connects to it: from Settings on Windows; on Android, leave the trial and choose Connect my store.'],
     ],
@@ -136,7 +136,7 @@ const TEXT = {
       ['scan', '在店里：扫桌上的二维码', '每张桌子有自己的码。菜单有中、英、法、阿拉伯四种语言，想吃什么跟小海狸说一句就行。'],
       ['online', '在家里：您自己的点餐页', '自取或外送，先在网上付好钱，您再开火。页面上是您自己的店名。'],
     ],
-    uber: ['Uber Eats', '即将上线', 'Uber Eats 的单也会进同一个屏幕，不用再多看一台平板。'],
+    uber: ['Uber Eats', 'Uber 批准您的门店后接通', 'Uber Eats 的单也进同一个屏幕，在这里接单，厨房就出单，不用再多看一台平板。'],
     lands: ['desk', '全部进到同一个屏幕', '每张单是一张便签，写着还剩多少时间。您一接单，客人的手机上就显示正在做。'],
     kitchen: ['kitchen', '再送到厨房', '厨房单贴在板上，不用纸。做好一道划一道，整单做好前台会看到提醒。'],
     demo: {
@@ -153,7 +153,7 @@ const TEXT = {
       ['我录入的内容会传到哪里？', '哪里都不传。试用的订单和设置只留在您的电脑或平板上。'],
       ['想从头再来怎么办？', 'Windows：用经理密码登录，在“设置”里点“重置示例数据”。安卓：点顶上的“退出试用”，再打开 Ourea。'],
       ['试用时能打印、能刷卡吗？', '试用时小票和厨房单显示在屏幕上。打印机和刷卡机等您开店时，由我们帮您接。'],
-      ['哪些要连上自己的门店才有？', '真的刷卡、客人用自己的手机点单，还有小海狸回答今天生意以外的问题。您联系我们时，我们演示给您看。'],
+      ['哪些要连上自己的门店才有？', '真的刷卡、Uber Eats、客人用自己的手机点单，还有小海狸回答今天生意以外的问题。您联系我们时，我们演示给您看。'],
       ['怎么删掉？', '在 Windows 的“设置”里打开“应用”，卸载 Ourea。卸载后会告诉您试用数据还在哪个文件夹，不要了可以一起删。安卓版和别的应用一样卸载，数据会一起删掉。'],
       ['正式开店要另装一个吗？', '不用。我们把您的门店开通后，同一个程序就能连：Windows 在“设置”里连接，安卓先退出试用，再选“连接我的门店”。'],
     ],
@@ -242,7 +242,7 @@ function Orders({ lang }: { lang: Lang }) {
             <p className="body-3 mt-2 text-pretty text-ink-soft">{t.uber[2]}</p>
             <div className="flex flex-1 flex-col items-center justify-center gap-4 py-10 text-ink-soft">
               <Moped size={72} aria-hidden />
-              <span className="button-sm rounded-full border border-line px-4 py-2">{t.uber[1]}</span>
+              <span className="button-sm rounded-2xl border border-line px-4 py-2 text-center">{t.uber[1]}</span>
             </div>
           </li>
         </ul>

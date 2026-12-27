@@ -105,7 +105,7 @@ const STOPS: Stop[] = [
         'The Online orders board on Ourea: New, Preparing and Ready columns, an order with four items, a tip, a ready by time, Print ticket, Ready and Can’t make it',
       ),
     ],
-    note: 'Uber Eats and DoorDash orders are coming soon.',
+    note: 'Uber Eats orders join them once Uber approves your store. DoorDash is coming later.',
   },
   {
     id: 'handheld',

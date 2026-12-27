@@ -155,7 +155,7 @@ export default function AttendedPage() {
         <ScrollReveal className="mx-auto max-w-content">
           <p className="caption-4 uppercase tracking-widest text-ink-mute">Coming soon</p>
           <h2 id="soon-title" className="heading-4 mt-2">
-            Pay at the table from the guest’s phone, and Uber Eats and DoorDash orders
+            Pay at the table from the guest’s phone, and DoorDash orders
           </h2>
         </ScrollReveal>
       </section>

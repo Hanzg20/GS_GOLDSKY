@@ -87,7 +87,7 @@ const BUSINESSES: {
   },
 ];
 
-const NEXT = ['Self serve laundry', 'EV charging', 'Uber Eats and DoorDash orders', 'Pay at the table from the guest’s phone'];
+const NEXT = ['Self serve laundry', 'EV charging', 'DoorDash orders', 'Pay at the table from the guest’s phone'];
 
 export default function SolutionsPage() {
   return (
